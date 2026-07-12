@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="business-name" id="businessName">Sharma Clinic</div>
+            <div class="tagline" id="tagline">Doctor's Clinic</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-step active" data-step="1">
+                    <div class="progress-line"></div>
+                    <div class="progress-dot">1</div>
+                    <div class="progress-label">Service</div>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <div class="progress-line"></div>
+                    <div class="progress-dot">2</div>
+                    <div class="progress-label">Slot</div>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <div class="progress-line"></div>
+                    <div class="progress-dot">3</div>
+                    <div class="progress-label">Details</div>
+                </div>
+                <div class="progress-step" data-step="4">
+                    <div class="progress-dot">✓</div>
+                    <div class="progress-label">Confirm</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Step 1: Service Selection -->
+            <div class="step" id="step1">
+                <h2 class="step-title">Choose a Service</h2>
+                <p class="step-description">Select the service you'd like to book</p>
+                <div class="service-grid" id="serviceGrid"></div>
+            </div>
+
+            <!-- Step 2: Slot Selection -->
+            <div class="step hidden" id="step2">
+                <h2 class="step-title">Choose a Date & Time</h2>
+                <p class="step-description">Pick your preferred slot</p>
+                <div id="datePickerContainer" class="hidden">
+                    <div class="date-input-group">
+                        <label for="datePicker">Select Date</label>
+                        <input type="date" id="datePicker">
+                    </div>
+                </div>
+                <div class="slots-grid" id="slotsGrid"></div>
+            </div>
+
+            <!-- Step 3: Customer Details -->
+            <div class="step hidden" id="step3">
+                <h2 class="step-title">Your Details</h2>
+                <p class="step-description">Tell us who you are</p>
+                <form id="detailsForm">
+                    <div class="form-group">
+                        <label for="customerName">Full Name</label>
+                        <input type="text" id="customerName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number</label>
+                        <input type="tel" id="customerPhone" placeholder="+91 98765 43210" required>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 4: Confirmation -->
+            <div class="step hidden" id="step4">
+                <div class="confirmation-screen">
+                    <div class="success-icon">✓</div>
+                    <h2 class="confirmation-title">Booking Confirmed!</h2>
+                    <p class="confirmation-text">Your appointment has been confirmed. We'll see you soon!</p>
+                    <div class="booking-summary" id="bookingSummary"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+            <button class="btn btn-secondary hidden" id="backBtn">← Back</button>
+            <button class="btn btn-primary" id="nextBtn">Next</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
